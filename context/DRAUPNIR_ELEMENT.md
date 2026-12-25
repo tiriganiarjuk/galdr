@@ -100,8 +100,8 @@ in the first and inlines in the second.
 ### The self-hosting loop
 
 ```
-schemas/input/{level}.schema.json  ──►  named per call to read_yaml_validate_json
-   (authored source)                    to validate Verdandi YAML
+schemas/input/{level}.schema.json  ──►  narrowed per project, then named per call to
+   (authored source)                    read_yaml_validate_json to validate Verdandi YAML
         │ generate-models
         ▼
 generated input models  (structure/gen/input/)  ──►  parse the reader's output
@@ -114,6 +114,12 @@ type that parses it.
 Each input schema is closed, and each reference in it records the levels it may name
 as a pattern, `^(atom|enum|…)/<name>$`. A misspelled key, or a reference to a level its
 position does not permit, is refused where the file is read.
+
+The pattern says what a reference may look like; each project says which files there are. So
+every run first writes the project its own copy of these schemas, in
+`schemas/projects/{project}/`, where each reference pattern has become the list of that
+project's files that fit it. The project's files are read against that copy, and a reference
+to a file that does not exist is refused in the same place.
 
 ### Fragments — closing the second door
 
