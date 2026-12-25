@@ -221,21 +221,25 @@ longer exist.
 `--check` compiles in memory and reports drift without writing. It is the right tool
 for "did someone edit a generated schema by hand."
 
-### One gap that is load-bearing
+### A condition's target is a reference too
 
-A conditional predicate's target field is a reference too, and it comes in two forms.
+It comes in two forms, and one that leads nowhere stops the run in either.
 
 A target with no leading dot names a sibling in the same container. At load,
-`node_predicate_violations` checks that a sibling of that name exists, and a mistyped
-sibling target stops the run.
+`node_predicate_violations` checks that a sibling of that name exists.
 
 A target with a leading dot names a field from the schema root
-(`.task.processing.output_file_format`), and that path is not resolved. A mistyped root
-path **fails open**: `only_when` quietly stops being exclusive, `always_when` quietly stops
-requiring anything, and the generated schema looks entirely well-formed.
+(`.task.processing.output_file_format`). The container that declares such a condition cannot
+resolve it, because the container may sit in several schemas. So the condition travels up the
+graph, leaf first, each container putting the name it gives the one below in front, until it
+reaches a schema root (`logic/pure/condition_resolve/`). There it is resolved against that
+schema: the path is followed name by name, and the condition becomes a `ResolvedCondition`
+holding both ends, or a refusal naming the file, the path and the schema. A group whose
+conditions do not fit a schema that uses it needs its own version for that stage, as
+`group/enforcement_output_tool_render` is for the universal render.
 
-State it plainly when you meet it: a root-path predicate target is a reference like any
-other, and it is currently the only kind that is not resolved.
+One kind of reference is still not checked: a field's `constraint` block may name other
+fields, and nothing follows those names.
 
 ### The level count
 
