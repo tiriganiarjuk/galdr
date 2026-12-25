@@ -155,7 +155,7 @@ them.
 An element is an atom plus a contract the schema language *cannot express*.
 `element/path_exists_absolute` says **this path must exist on disk** — something no regex
 and no enumeration can check, because it is a fact about the world rather than about the
-string. Draupnir compiles it to a `"format": "path_exists_absolute"` marker in the output
+string. Draupnir compiles it to a `"format": "exists"` marker in the output
 schema, and Nornir's `path_verify_io` walks incoming data for fields carrying that marker
 and checks the filesystem before the gate returns.
 

@@ -93,7 +93,7 @@ every gate draws on:
 > strict by construction: `additionalProperties: false` and complete required-lists.
 >
 > **Runtime contract verification** (`path_verify_io`) — walks the data for fields whose
-> schema `format` is `path_exists_absolute` and checks each one exists on disk.
+> schema `format` is `exists` or `exists_schema` and checks each one exists on disk.
 
 That third one closes a loop left open on the Verdandi side. Verdandi's `element/` level is
 described as "an atom plus a runtime format contract" and contains only three files, which
