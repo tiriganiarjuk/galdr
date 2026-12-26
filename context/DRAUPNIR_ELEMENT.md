@@ -244,8 +244,10 @@ holding both ends, or a refusal naming the file, the path and the schema. A grou
 conditions do not fit a schema that uses it needs its own version for that stage, as
 `group/enforcement_output_tool_render` is for the universal render.
 
-One kind of reference is still not checked: a field's `constraint` block may name other
-fields, and nothing follows those names.
+A field's `constraint` block may be about another field, and names it the same way, by its
+path from the schema root. That path is followed in every schema the field sits in, and one
+that leads nowhere stops the run (`logic/pure/constraint_check/`). The rules themselves are
+notes in the compiled schema: Regin's `security_validate` is what enforces them.
 
 ### The level count
 
