@@ -103,7 +103,7 @@ A field the spec leaves out matches any entry.
 **Two outcomes:**
 
 - **Match** — a `ResolvedTool`: the binary name, the invocation variant (`no-name` for `fixed_file`, `with-name` otherwise), and the registry's `invocation` string.
-- **`None`** — the agent declared no output tool, or no registry entry matched. Either way the agent is built as one with no output tool. `context/NORNIR_GATES_ELEMENT.md` § The Regin side, and where it stops, covers what follows from that.
+- **`None`** — the agent declared no output tool, or no registry entry matched. Either way the agent is built as one with no output tool. `~/ai/smidja/systems/NORNIR_GATES_ELEMENT.md` § The Regin side, and where it stops, covers what follows from that.
 
 ## What the Agent Is Given
 

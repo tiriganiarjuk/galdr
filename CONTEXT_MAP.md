@@ -29,17 +29,17 @@ Galdr is the composition engine — the final stage of the agent pipeline (Verda
 
 ## Orientation gate — read these, in this order, to be oriented
 
-> Start with `context/`. It answers *why this system exists* — which is the one thing that
+> Start with `~/ai/smidja/systems/`. It answers *why this system exists* — which is the one thing that
 > cannot be recovered from the tree, and the thing every previous session got wrong by
 > inferring it from the structure. Read the map, then the element document for wherever you
 > are working. Everything after it will land differently.
 
-1. `context/AGENT_BUILD_SYSTEM.md` — the pipeline-wide map: what the whole system is for, why determinism is the goal, and the double gate that makes LLM-written transformation safe. Wikilinked to the five element documents; follow them as needed.
-2. `context/GALDR_ELEMENT.md` — Galdr itself: the four axes, the invariance test that decides where a field belongs, how names carry the mechanism, and **what of the engine actually exists today** (stage 1; stages 2–4 are not built).
+1. `~/ai/smidja/systems/AGENT_BUILD_SYSTEM.md` — the pipeline-wide map: what the whole system is for, why determinism is the goal, and the double gate that makes LLM-written transformation safe. Wikilinked to the five element documents; follow them as needed.
+2. `~/ai/smidja/systems/GALDR_ELEMENT.md` — Galdr itself: the four axes, the invariance test that decides where a field belongs, how names carry the mechanism, and **what of the engine actually exists today** (stage 1; stages 2–4 are not built).
 > The next one is the frame for everything that follows. The names will look inconsistent to
 > you; that look is the mechanism. Read it before you form any opinion about a field name.
 3. `redesign/08_NAMING_REQUIREMENTS.md` — the names are the engine: how a control name is peeled, layer by layer, into where it lives, what lever it is, what the waist must do to it, where it renders and which data it decorates. Ends in its own proof.
-4. `context/GALDR_CHALLENGES.md` — volatile companion. Its C, D and E sections are *requirements for the unbuilt waist*, not a bug list; A, B, F and G are live. Its own header says how to read it — do not skip that.
+4. `~/ai/smidja/systems/GALDR_CHALLENGES.md` — volatile companion. Its C, D and E sections are *requirements for the unbuilt waist*, not a bug list; A, B, F and G are live. Its own header says how to read it — do not skip that.
 5. `redesign/FOUR_AXIS_SPEC.md` — the four-axis model and the benchmarking matrix: what each axis contains, and why entangling any two of them destroys the product.
 6. `redesign/COMPOSITION_ENGINE_DESIGN.md` — the generic engine: one `compose_section()` for all sections, buffer slots, data gates, zero per-section code.
 7. `redesign/01_PROCESSING_FLOW.md` — the four-stage pipeline (chunk, gather, resolve+render, buffer) and why each stage shrinks the problem.
@@ -63,9 +63,9 @@ Galdr is the composition engine — the final stage of the agent pipeline (Verda
 
 | Need | Read |
 |------|------|
-| why any of this exists / what a stage is for | `context/AGENT_BUILD_SYSTEM.md` and the element doc for that stage |
-| what an upstream stage does and why | `context/{VERDANDI,DRAUPNIR,NORNIR_GATES,REGIN}_ELEMENT.md` |
-| what of the engine is actually built | `context/GALDR_ELEMENT.md` § What exists today |
+| why any of this exists / what a stage is for | `~/ai/smidja/systems/AGENT_BUILD_SYSTEM.md` and the element doc for that stage |
+| what an upstream stage does and why | `~/ai/smidja/systems/{VERDANDI,DRAUPNIR,NORNIR_GATES,REGIN}_ELEMENT.md` |
+| what of the engine is actually built | `~/ai/smidja/systems/GALDR_ELEMENT.md` § What exists today |
 | where does this function go / what zone / what level | `THE_LEVEL_SYSTEM.md` |
 | how external data becomes typed / a shape has no model | `HOW_DATA_ENTERS.md` |
 | bundle container design | `redesign/02_INTERMEDIATE_CONTAINER.md` |

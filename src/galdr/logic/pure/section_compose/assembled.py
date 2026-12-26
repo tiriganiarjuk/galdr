@@ -11,7 +11,7 @@ inspection — no bundling, no resolution, no rendering.
 
 The walker-based composition that preceded this was disconnected, then
 deleted. Nothing of it remains to consult, deliberately — see
-context/GALDR_ELEMENT.md, "Why the old walker code is gone."
+~/ai/smidja/systems/GALDR_ELEMENT.md, "Why the old walker code is gone."
 """
 
 from galdr.logic.pure.section_compose.composed import (
